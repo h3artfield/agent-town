@@ -39,7 +39,7 @@ export async function startConversation(
     },
   ];
   const stop = stopWords(newFriendsNames);
-  const { content } = await chatCompletion({ messages: prompt, max_tokens: 300, stop });
+  const { content } = await chatCompletion({ messages: prompt, max_tokens: 1000, stop });
   return { content: trimContent(content, stop), memoryIds: memories.map((m) => m.memory._id) };
 }
 
@@ -110,7 +110,7 @@ export async function decideWhoSpeaksNext(
       content: promptStr,
     },
   ];
-  const { content } = await chatCompletion({ messages: prompt, max_tokens: 300 });
+  const { content } = await chatCompletion({ messages: prompt, max_tokens: 1000 });
   let speakerId: string;
   try {
     speakerId = JSON.parse(content).id;
@@ -166,7 +166,7 @@ export async function converse(
   prefixPrompt += `Below are relevant memories to this conversation you are having right now: ${relevantMemories}\n`;
 
   prefixPrompt +=
-    'Below are the current chat history between you and the other folks mentioned above. DO NOT greet the other people more than once. Only greet ONCE. Do not use the word Hey too often. Response should be brief and within 200 characters: \n';
+    'Below are the current chat history between you and the other folks mentioned above. DO NOT greet the other people more than once. Only greet ONCE. Do not use the word Hey too often. Response should be brief and within 1000 characters: \n';
 
   const prompt: LLMMessage[] = [
     {
@@ -180,7 +180,7 @@ export async function converse(
     },
   ];
   const stop = stopWords(nearbyPlayers.map((p) => p.name));
-  const { content } = await chatCompletion({ messages: prompt, max_tokens: 300, stop });
+  const { content } = await chatCompletion({ messages: prompt, max_tokens: 1000, stop });
   // console.debug('converse result through chatgpt: ', content);
   return { content: trimContent(content, stop), memoryIds: memories.map((m) => m.memory._id) };
 }

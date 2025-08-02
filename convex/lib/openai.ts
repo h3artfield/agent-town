@@ -13,7 +13,7 @@ export async function chatCompletion(
     );
   }
 
-  body.model = body.model ?? 'gpt-3.5-turbo-16k';
+  body.model = body.model ?? 'gpt-4';
   const {
     result: json,
     retries,
